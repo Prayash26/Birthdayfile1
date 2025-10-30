@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Happy Birthday My Love ❤️ Geeta</title>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+        /* ------------------------- BASE STYLES ------------------------- */
+        body {
+            background: linear-gradient(to right, #ffdde1, #ee9ca7);
+            font-family: 'Poppins', sans-serif;
+            text-align: center;
+            color: black;
+            overflow-x: hidden;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+        }
+
+        h1, h2 {
+            font-family: 'Great Vibes', cursive;
+            color: red;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.4);
+        }
+
+        /* NEW QUIZ/START SCREEN STYLES */
+        .start-screen {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .quiz-container {
+            background: rgba(255, 255, 255, 0.5);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            max-width: 400px;
+            width: 90%;
+            margin-top: 20px;
+        }
+
+        #answerInput {
+            width: 80%;
+            padding: 10px;
+            margin: 15px 0;
+            border: 2px solid #ff4da6;
+            border-radius: 5px;
+            font-size: 16px;
+            text-align: center;
+        }
+        
+        #quizMessage {
+            margin-top: 15px;
+            color: #ff4da6;
+            font-weight: 600;
+        }
+
+        button {
+            background-color: #ff4da6;
+            color: white;
+            border: none;
+            padding: 15px 35px;
+            border-radius: 25px;
+            font-size: 18px;
+            cursor: pointer;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+            transition: 0.3s;
+            margin: 10px;
+        }
+        button:hover {
+            background-color: #ff3385;
+            transform: scale(1.05);
+        }
+
+        /* ------------------------- STYLES FOR THE MESSAGE TEXT (Elegant & Romantic) ------------------------- */
+        .style-elegant {
+            font-family: 'Great Vibes', cursive;
+            font-size: 28px; /* Larger for elegance */
+            color: #880e4f; /* Deep berry/maroon */
+            background: #fffafa; /* Snow white background */
+            padding: 25px;
+            border: 3px solid #ffcdd2; /* Light pink border */
+            border-radius: 15px;
+            box-shadow: 0 4px 10px rgba(136, 14, 79, 0.1);
+        }
+        /* ------------------------- END MESSAGE STYLES ------------------------- */
+
+
+        /* ------------------------- SLIDER & MAIN CONTENT (Existing Styles) ------------------------- */
+        .slider {
+            position: relative;
+            max-width: 500px;
+            margin: 40px auto;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+        }
+
+        .slides img {
+            width: 100%;
+            display: none; 
+            aspect-ratio: 16/9;
+            object-fit: cover;
+        }
+
+        .slides img.active {
+            display: block;
+            animation: fadeIn 1s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .message-box {
+            max-width: 700px;
+            margin: 30px auto;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 20px;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.2);
+        }
+
+        .controls { margin: 20px 0; }
+        .final-message { margin-top: 40px; font-size: 28px; padding-bottom: 50px; }
+        
+        /* Animation containers - Keep original styles */
+        #romantic-hearts, #balloon-container {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; overflow: hidden; z-index: 10;
+        }
+        .heart {
+            position: absolute; font-size: 24px; animation: floatHeart 5s linear infinite;
+        }
+        @keyframes floatHeart {
+            0% { transform: translateY(100vh); opacity: 0.5; }
+            100% { transform: translateY(-10vh); opacity: 0; }
+        }
+        .balloon {
+            position: absolute; width: 40px; height: 40px; border-radius: 50%;
+            bottom: -50px; animation: floatUp linear infinite;
+        }
+        @keyframes floatUp {
+            from { transform: translateY(0) rotate(0deg); opacity: 1; }
+            to { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="start-screen" id="startScreen">
+        <h1>My Heart Demands You...<br>Solve the Riddle ❤️</h1>
+        <div class="quiz-container">
+            <p id="quizQuestion">**Question:** Where did we have our very first date?</p>
+            <input type="text" id="answerInput" placeholder="Enter the city or place name..." autocomplete="off">
+            <button id="submitBtn">🔓 Unlock Surprise</button>
+            <p id="quizMessage"></p>
+        </div>
+    </div>
+
+    <div class="card" id="birthdayCard" style="display:none;">
+      <h2 style="color: #ff4da6;">A Little Moment for Reflection...</h2>
+      <p style="color: #ff4da6;">Preparing the main surprise for my dear💖</p>
+    </div>
+
+    <div id="mainContent" style="display:none; padding-top: 50px;">
+        <h1>Happy Birthday, My Beautiful Geeta 💖</h1>
+
+        <div class="slider">
+            <div class="slides">
+                <img src="my1.jpg" alt="memory 1" class="active">
+                <img src="my2.jpg" alt="memory 2">
+                <img src="my3.jpg" alt="memory 3">
+                <img src="my4.jpg" alt="memory 4">
+                <img src="my5.jpg" alt="memory 5">
+            </div>
+        </div>
+        
+        <div class="controls">
+            <button id="musicToggleBtn">
+                <i class="fas fa-play"></i> Play Song
+            </button>
+        </div>
+
+        <div class="message-box">
+            <h2>To My Chotu Don 💞</h2>
+            <p class="style-elegant">
+                On this special day, I want to remind you how deeply you are loved. 💖 
+                Your smile lights up my world, and your presence fills my heart with joy. 🥰 
+                May this year bring you endless happiness, success, and all the love you deserve. 💫🥂
+            </p>
+        </div>
+
+        <h2 class="final-message">Happy Birthday My Love 🎂💖<br>– Yours, Panda 🐼</h2>
+
+        <div id="romantic-hearts"></div>
+        <div id="balloon-container"></div>
+        
+        <audio id="bgMusic" src="happy-birthday-155461.mp3" loop></audio>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const submitBtn = document.getElementById('submitBtn');
+            const answerInput = document.getElementById('answerInput');
+            const quizMessage = document.getElementById('quizMessage');
+            const startScreen = document.getElementById('startScreen');
+            const birthdayCard = document.getElementById("birthdayCard");
+            const mainContent = document.getElementById('mainContent');
+            const music = document.getElementById('bgMusic');
+            const musicToggleBtn = document.getElementById('musicToggleBtn');
+            const slides = document.querySelectorAll('.slides img');
+            
+            let current = 0;
+            let isPlaying = false; 
+
+            // --- QUIZ SETUP ---
+            // IMPORTANT: Customize this answer! Use lowercase for easier checking.
+            const CORRECT_ANSWER = "jorthang"; 
+            
+            submitBtn.addEventListener('click', handleQuizSubmission);
+            answerInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    handleQuizSubmission();
+                }
+            });
+
+            function handleQuizSubmission() {
+                const answer = answerInput.value.trim().toLowerCase();
+                
+                if (answer === CORRECT_ANSWER) {
+                    quizMessage.style.color = 'green';
+                    quizMessage.innerHTML = '✨ Correct! My love knows my heart! ❤️';
+                    submitBtn.disabled = true;
+                    answerInput.disabled = true;
+                    
+                    // Proceed to main content flow
+                    startMainFlow();
+                } else {
+                    quizMessage.style.color = 'red';
+                    quizMessage.innerHTML = '❌ Incorrect! Try again or ask your Panda for a hint! 😉';
+                    answerInput.value = ''; // Clear input for next try
+                }
+            }
+
+            // --- MAIN CONTENT FLOW (Triggers after quiz success) ---
+            function startMainFlow() {
+                // 1. ATTEMPT TO PLAY MUSIC (Fixes browser autoplay issue)
+                music.play()
+                    .then(() => {
+                        isPlaying = true;
+                        musicToggleBtn.innerHTML = '<i class="fas fa-pause"></i> Pause Song'; 
+                    })
+                    .catch(err => {
+                        console.warn('Playback failed. User must use dedicated button. Error:', err);
+                        musicToggleBtn.innerHTML = '<i class="fas fa-play"></i> Play Song'; 
+                        isPlaying = false;
+                    });
+
+                // 2. Start Content Flow (Show Card -> 4s Delay -> Show Main Content)
+                startScreen.style.display = 'none';
+                birthdayCard.style.display = 'block';
+
+                setTimeout(() => {
+                    birthdayCard.style.display = 'none';
+                    mainContent.style.display = 'block';
+                    showSlides(); 
+                    createBalloons();
+                    createHearts();
+                }, 4000); 
+            }
+
+            // --- EXISTING FUNCTIONS (Kept for completeness) ---
+
+            // Dedicated Music Control Button
+            musicToggleBtn.addEventListener('click', () => {
+                if (isPlaying) {
+                    music.pause();
+                    musicToggleBtn.innerHTML = '<i class="fas fa-play"></i> Play Song';
+                } else {
+                    music.play()
+                        .then(() => {
+                            musicToggleBtn.innerHTML = '<i class="fas fa-pause"></i> Pause Song';
+                        })
+                        .catch(err => {
+                            console.error('Manual play failed:', err);
+                        });
+                }
+                isPlaying = !isPlaying;
+            });
+
+            // Image Slider Function 
+            function showSlides() {
+                slides.forEach(img => img.classList.remove('active'));
+                current = (current + 1) % slides.length;
+                slides[current].classList.add('active');
+                setTimeout(showSlides, 3000); 
+            }
+
+            // Floating Hearts Animation
+            function createHearts() {
+                const container = document.getElementById("romantic-hearts");
+                setInterval(() => {
+                    const heart = document.createElement("div");
+                    heart.classList.add("heart");
+                    heart.textContent = "💖";
+                    heart.style.left = `${Math.random() * 100}vw`; 
+                    container.appendChild(heart);
+                    setTimeout(() => heart.remove(), 5000);
+                }, 300); 
+            }
+
+            // Floating Balloons Animation
+            function createBalloons() {
+                const container = document.getElementById('balloon-container');
+                for (let i = 0; i < 5; i++) {
+                    const balloon = document.createElement('div');
+                    balloon.className = 'balloon';
+                    balloon.style.left = Math.random() * 100 + 'vw';
+                    balloon.style.background = `hsl(${Math.random() * 360}, 70%, 60%)`;
+                    balloon.style.animationDuration = Math.random() * 5 + 6 + 's'; 
+                    container.appendChild(balloon);
+                    setTimeout(() => balloon.remove(), 12000); 
+                }
+                setTimeout(createBalloons, 4000);
+            }
+        });
+    </script>
+</body>
+</html>
